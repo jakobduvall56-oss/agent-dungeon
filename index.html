@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Dungeon // Sector-7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--research:#54e0c0;--command:#ff5d5d;--analytics:#5aa0ff;--fulfiller:#ffa64a;--pixel:'Press Start 2P',monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(1100px 650px at 50% -10%, #1a1430 0%, #0a0a14 60%, #060609 100%);color:#cfd3e6;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;font-family:var(--pixel);image-rendering:pixelated}
+  .topbar{width:100%;max-width:1000px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .title{font-size:13px;letter-spacing:1px;color:#e8e6f5;text-shadow:0 0 8px rgba(120,90,255,.5);line-height:1.6}
+  .title .sub{font-size:7px;color:#7a73a8;letter-spacing:2px;margin-top:6px}
+  .readout{font-size:8px;color:#8a83b8;text-align:right;line-height:1.9}
+  .readout b{color:var(--fulfiller);text-shadow:0 0 6px rgba(255,166,74,.6)}
+  .frame{position:relative;width:100%;max-width:1000px;aspect-ratio:400/270;border:3px solid #2a2438;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #060609,0 24px 60px -20px #000,inset 0 0 80px 20px rgba(0,0,0,.6);background:#06060b}
+  canvas{display:block;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+  .lbl{position:absolute;transform:translate(-50%,-50%);font-size:7px;letter-spacing:1px;padding:3px 5px;border-radius:3px;background:rgba(6,6,12,.8);pointer-events:none;white-space:nowrap;z-index:4}
+  .lbl.research{color:var(--research);box-shadow:0 0 0 1px rgba(84,224,192,.4),0 0 10px rgba(84,224,192,.35)}
+  .lbl.command{color:var(--command);box-shadow:0 0 0 1px rgba(255,93,93,.4),0 0 10px rgba(255,93,93,.35)}
+  .lbl.analytics{color:var(--analytics);box-shadow:0 0 0 1px rgba(90,160,255,.4),0 0 10px rgba(90,160,255,.35)}
+  .lbl.fulfiller{color:var(--fulfiller);box-shadow:0 0 0 1px rgba(255,166,74,.4),0 0 10px rgba(255,166,74,.35)}
+  .scan{position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+  .vig{position:absolute;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 130px 34px rgba(0,0,0,.72)}
+  .hint{margin-top:12px;font-size:7px;color:#5a5478;letter-spacing:1px;text-align:center;line-height:2}
+  .hint b{color:#9a93c8}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">AGENT DUNGEON<div class="sub">// SECTOR-7 ORBITAL STATION</div></div>
+    <div class="readout">UNITS PROCESSED <b id="units">000</b><br><span id="power">SYS ONLINE</span></div>
+  </div>
+  <div class="frame" id="frame">
+    <canvas id="c" width="400" height="270"></canvas>
+    <div class="lbl research" id="lblR">RESEARCH</div>
+    <div class="lbl command" id="lblC">COMMAND</div>
+    <div class="lbl analytics" id="lblA">ANALYTICS</div>
+    <div class="lbl fulfiller" id="lblF">FULFILLER</div>
+    <div class="scan"></div><div class="vig"></div>
+  </div>
+  <div class="hint"><b>CLICK A ROOM</b> TO RUSH ITS UNIT &nbsp;·&nbsp; PACKAGES CYCLE THE BELT CLOCKWISE</div>
+<script src="script.js"></script>
+</body>
+</html>
